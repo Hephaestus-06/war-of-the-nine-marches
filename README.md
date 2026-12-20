@@ -10,6 +10,10 @@
 
 新手先看：[玩法教程](docs/tutorial.md)。规则取舍见 [设计说明](docs/design.md)。
 
+## 下载
+
+Windows 独立可执行文件（联机版 / 单机版 / 本地热座版）见 [GitHub Releases](https://github.com/Hephaestus-06/war-of-the-nine-marches/releases)。
+
 ## 启动
 
 ### 源码运行
@@ -242,3 +246,4 @@ node online-ui-test.mjs       # 隔离服务器 + jsdom 联机界面 + 机器人
 - 未经版权人赫墨斯.醉梦书面许可，不得复制、修改、再分发、商用或制作衍生作品；官方 Demo 允许个人试玩评估，详见 [LICENSE](LICENSE)。
 - 接受外部 Pull Request，但每个 PR 必须先阅读并接受 [CLA](CLA.md)。PR 模板中有 CLA 勾选项。
 - 贡献前请阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。
+- 打包版包含 Node.js 与 ws；它们的许可文本与说明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 和 `licenses/`。

@@ -1,0 +1,54 @@
+name: Release Demo
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm test
+
+      - name: Build Windows executables
+        run: npm run build:exe
+
+      - name: Package release
+        shell: pwsh
+        run: |
+          $version = "${{ github.ref_name }}"
+          $stage = "release\package"
+          New-Item -ItemType Directory -Force $stage | Out-Null
+          Copy-Item "release\war-of-the-nine-marches-*.exe" $stage
+          Copy-Item README.md,LICENSE,THIRD_PARTY_NOTICES.md $stage
+          Copy-Item licenses $stage -Recurse
+          $root = (Resolve-Path $stage).Path
+          $hashes = Get-ChildItem $stage -Recurse -File | Get-FileHash -Algorithm SHA256 | ForEach-Object {
+            $relative = $_.Path.Substring($root.Length + 1).Replace('\', '/')
+            "$($_.Hash.ToLower())  $relative"
+          }
+          Set-Content -Path (Join-Path $stage "SHA256SUMS.txt") -Value $hashes -Encoding UTF8
+          Compress-Archive -Path (Join-Path $stage "*") -DestinationPath "release\War-of-the-Nine-Marches-$version-windows.zip" -Force
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "${{ github.ref_name }}" "release\War-of-the-Nine-Marches-${{ github.ref_name }}-windows.zip" --title "战九边 / War of the Nine Marches — ${{ github.ref_name }}" --notes-file docs/release-notes-v0.1.0-demo.md
