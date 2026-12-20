@@ -1,0 +1,38 @@
+{
+  "name": "war-of-the-nine-marches",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "战九边 / War of the Nine Marches — 明末九边历史策略游戏 Demo",
+  "author": "赫墨斯.醉梦",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hephaestus-06/war-of-the-nine-marches.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "start:online": "node server.mjs --mode online",
+    "start:solo": "node server.mjs --mode solo",
+    "start:local": "node server.mjs --mode local",
+    "serve": "node serve.mjs",
+    "test": "npm run test:engine && npm run test:local-ui && npm run test:solo && npm run test:online",
+    "test:engine": "node sim.mjs 9",
+    "test:local-ui": "node ui-auto.mjs",
+    "test:solo": "node solo/sim.mjs 6 && node solo/ui-test.mjs",
+    "test:online": "node online-test.mjs && node online-ui-test.mjs",
+    "build:exe": "node build-exe.mjs",
+    "build:launchers": "powershell -ExecutionPolicy Bypass -File build-launchers.ps1"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.2.0",
+    "postject": "^1.0.0-alpha.6"
+  }
+}

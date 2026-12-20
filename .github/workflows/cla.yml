@@ -1,0 +1,47 @@
+name: CLA Check
+
+on:
+  pull_request_target:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  cla:
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check CLA acceptance
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const body = context.payload.pull_request.body || '';
+            const accepted = /\[x\]\s*I have read and agree to the CLA/i.test(body);
+            if (accepted) return;
+
+            const marker = '<!-- cla-check -->';
+            const comments = await github.rest.issues.listComments({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              per_page: 100,
+            });
+            const already = comments.data.some((comment) => comment.body?.includes(marker));
+            if (!already) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                body: [
+                  marker,
+                  '请阅读 [CLA.md](https://github.com/Hephaestus-06/war-of-the-nine-marches/blob/main/CLA.md)，并在 PR 描述中勾选：',
+                  '',
+                  '- [x] I have read and agree to the CLA',
+                  '',
+                  '未接受 CLA 的 PR 不会被合并。',
+                ].join('\n'),
+              });
+            }
+            core.setFailed('请先接受 CLA。');

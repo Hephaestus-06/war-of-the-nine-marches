@@ -1,0 +1,57 @@
+.solo-lineup {
+  margin: 4px 0 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper-2);
+  font-size: 13px;
+}
+
+.solo-lineup p {
+  margin: 4px 0;
+}
+
+.solo-lineup .muted {
+  font-size: 12px;
+}
+
+.quick-rules {
+  margin: 0 0 18px;
+  padding: 10px 14px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.quick-rules summary {
+  cursor: pointer;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.quick-rules ol {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  line-height: 1.8;
+}
+
+.player-card.is-ai {
+  background: #f0e8d4;
+}
+
+.ai-chip {
+  border-color: #a9bfce;
+  color: var(--blue);
+  background: #eef4f8;
+}
+
+.setup-box a {
+  color: var(--red);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.game a {
+  color: var(--red);
+}

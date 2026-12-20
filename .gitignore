@@ -1,0 +1,14 @@
+node_modules/
+dist/
+build/
+release/
+backup-v1/
+chrome-profile/
+.chrome-profile/
+*.exe
+.exe-build-*/
+*.log
+.env
+.env.*
+.DS_Store
+Thumbs.db
