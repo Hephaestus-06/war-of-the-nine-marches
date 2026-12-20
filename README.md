@@ -242,4 +242,3 @@ node online-ui-test.mjs       # 隔离服务器 + jsdom 联机界面 + 机器人
 - 未经版权人赫墨斯.醉梦书面许可，不得复制、修改、再分发、商用或制作衍生作品；官方 Demo 允许个人试玩评估，详见 [LICENSE](LICENSE)。
 - 接受外部 Pull Request，但每个 PR 必须先阅读并接受 [CLA](CLA.md)。PR 模板中有 CLA 勾选项。
 - 贡献前请阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。
-- 当前公开仓库只作为 Demo 快照；后续开发更新暂存在本地，不自动推送或自动部署。
