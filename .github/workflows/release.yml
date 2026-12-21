@@ -51,4 +51,4 @@ jobs:
       - name: Publish GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "${{ github.ref_name }}" "release\War-of-the-Nine-Marches-${{ github.ref_name }}-windows.zip" --title "战九边 / War of the Nine Marches — ${{ github.ref_name }}" --notes-file docs/release-notes-v0.1.0-demo.md
+        run: gh release create "${{ github.ref_name }}" "release\War-of-the-Nine-Marches-${{ github.ref_name }}-windows.zip" --title "战九边 / War of the Nine Marches — ${{ github.ref_name }}" --notes-file "docs/release-notes-${{ github.ref_name }}.md"

@@ -1,6 +1,6 @@
 {
   "name": "war-of-the-nine-marches",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "description": "战九边 / War of the Nine Marches — 明末九边历史策略游戏 Demo",
