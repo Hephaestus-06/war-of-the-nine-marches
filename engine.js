@@ -1,4 +1,4 @@
-// 《九边》v2 规则引擎
+// 《战九边》v2 规则引擎
 // 军制、银库、会战剧情与主角机制的大改版。
 // 设计原则：
 // - 营是可变编制容器；司是兵种、缺员和补员单位。
@@ -22,6 +22,30 @@ export const SEAT_MOVE_COST = 1000;
 export const BATTALION_MOVE_COST_PER_DISTANCE = 200;
 export const GRAIN_QUOTA_PER_ECONOMY = 6000;
 export const GRAIN_QUOTA_MIN = 6000;
+
+// 明末实际存在的营号/营制名。京营、禁兵和省镇营兵各有来源；
+// 这里刻意不使用“第一营、第二营”这类序列编号。
+// 参考：《明史·兵志》、肖立军《明代省镇营兵制研究》等。详见
+// docs/battalion-names.md。
+const BATTALION_NAME_POOL = [
+  '五军营',
+  '神枢营',
+  '神机营',
+  '四卫营',
+  '勇士营',
+  '勇卫营',
+  '正兵营',
+  '奇兵营',
+  '游兵营',
+  '援兵营',
+  '标营',
+  '车兵营',
+  '战兵营',
+  '守兵营',
+  '城守营',
+  '围子手营',
+  '叉刀围子手营',
+];
 
 // ------------------------------------------------------------------ 主角
 // 主角是玩家的历史身份，独立于九边总督辖区。每位主角只允许一名真人玩家选择。
@@ -457,10 +481,15 @@ function makeBattalion(state, player, station, companies, mix = 0.5) {
   // 营 ID 使用玩家本地序号，保证客户端暂存操作与服务端批量执行时生成相同 ID。
   player.battalionSeq = (player.battalionSeq || 0) + 1;
   const id = `${player.id}-b${player.battalionSeq}`;
+  const stationName = station || seatOf(player);
+  const nameIndex = (player.battalionSeq - 1) % BATTALION_NAME_POOL.length;
+  const nameCycle = Math.floor((player.battalionSeq - 1) / BATTALION_NAME_POOL.length);
+  const baseName = BATTALION_NAME_POOL[nameIndex];
   const battalion = {
     id,
-    name: `${player.name}第${player.battalions.length + 1}营`,
-    station: station || seatOf(player),
+    // 营名取自明末实际存在的营号；用完后以驻地作别部后缀，不再回到数字编号。
+    name: `${player.name}·${baseName}${nameCycle > 0 ? `（${stationName}）` : ''}`,
+    station: stationName,
     payMix: mix,
     companies: companies.map((type, index) => ({ ...makeCompany(type), id: `${id}-${type}-c${index + 1}` })),
   };
@@ -1315,7 +1344,6 @@ export function newBattalion(state, playerId, station, type) {
   }
   player.silver -= cost;
   const battalion = makeBattalion(state, player, targetStation, [type]);
-  battalion.name = `${player.name}第${player.battalions.length + 1}营`;
   player.battalions.push(battalion);
   player.recruitCountThisYear += 1;
   player.courtActionsThisYear += 1;

@@ -24,7 +24,16 @@ function checkState(state) {
         issues.push(`${player.name}.${field} 非法：${player[field]}`);
       }
     }
+    const battalionNames = new Set();
     for (const battalion of player.battalions) {
+      if (!battalion.name) issues.push(`${player.name} 有营缺名`);
+      if (/第[0-9一二三四五六七八九十]+营/.test(battalion.name || '')) {
+        issues.push(`${player.name}/${battalion.name} 仍在用序列营名`);
+      }
+      if (battalionNames.has(battalion.name)) {
+        issues.push(`${player.name} 营名重复：${battalion.name}`);
+      }
+      battalionNames.add(battalion.name);
       for (const company of battalion.companies) {
         if (company.current < 0 || company.current > (company.authorized || 500)) {
           issues.push(`${player.name}/${battalion.name} 兵员越界：${company.current}`);
